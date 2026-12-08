@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Boldhue – Shop</title>
+
+
+ <link href="https://fonts.googleapis.com/css2?family=Aboreto&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+ <header class="site-header">
+   <div class="container header-grid">
+     <div class="logo"><a href="index.html">BOLDHUE</a></div>
+     <nav class="nav-links">
+       <a href="index.html">Home</a>
+       <a href="shop.html">Shop</a>
+       <a href="more-info.html">More Info</a>
+       <a href="#">Contact</a>
+   
+     </nav>
+     <div class="cart">
+       <a href="#">
+         <i class="fa-solid fa-cart-shopping"></i>
+         <span class="cart-count">0</span>
+       </a>
+     </div>
+   </div>
+ </header>
+<!-- header finished -->
+
+
+<section class="product-detail">
+ <div class="container product-detail-grid">
+
+
+   <!-- product image -->
+   <div class="product-images">
+     <div class="product-main-img">
+       <img src="img/main.jpg" alt="BoldHue Starter Kit">
+     </div>
+     <div class="product-thumbs">
+       <img src="img/thumb-1.jpg" alt="thumb 1">
+       <img src="img/thumb-2.jpg" alt="thumb 2">
+       <img src="img/thumb-3.jpg" alt="thumb 3">
+     </div>
+   </div>
+
+
+   <!-- product maing part  -->
+   <div class="product-info">
+     <h1 class="product-title">BoldHue Starter Kit</h1>
+     <p class="product-price">$295.00</p>
+
+
+     <div class="product-divider"></div>
+
+
+     <!-- quantitiy change -->
+     <div class="quantity-label">Quantity</div>
+     <div class="quantity-selector">
+       <button class="qty-btn" onclick="changeQty(-1)">−</button>
+       <span id="qty-display">1</span>
+       <button class="qty-btn" onclick="changeQty(1)">+</button>
+     </div>
+
+
+     <div class="product-divider"></div>
+
+
+     <!--button -->
+     <button class="btn-add-to-bag" onclick="addToBag()">Add to Bag</button>
+     <button class="btn-checkout">Check Out Now</button>
+
+
+     <div class="product-divider"></div>
+
+
+     <!-- product details -->
+     <p class="product-short-desc">
+       Everything required for your perfect foundation shade.<br>
+       Inside the kit, you'll find:
+     </p>
+     <ul class="kit-list">
+       <li>The revolutionary BoldHue device</li>
+       <li>2 BoldHue jars for your foundation</li>
+       <li>Award-winning BeautyBlender applicator</li>
+       <li>One Mixing Spatula</li>
+       <li>One month's worth of foundation pigment cartridges</li>
+   </ul>
+
+
+     <!-- tab -->
+     <div class="product-tabs">
+       <button class="tab-btn active" onclick="switchTab(event, 'info')">Product Information</button>
+       <button class="tab-btn" onclick="switchTab(event, 'shipping')">Shipping Info</button>
+     </div>
+
+
+     <div class="tab-content" id="tab-info">
+       <h4>The BoldHue App</h4>
+       <p>Experience seamless control with the BoldHue mobile interface. Our application provides intuitive, step-by-step guidance for cartridge replacement and offers real-time monitoring of your pigment levels.</p>
+       <h4>Automated Care</h4>
+       <p>Secure your signature shade by enrolling in our Subscription Service. Receive automated, timely deliveries before your supply runs low, ensuring your routine remains uninterrupted.</p>
+     </div>
+
+
+     <div class="tab-content hidden" id="tab-shipping">
+       <p class="shipping-highlight">Free on all orders over $60</p>
+       <ul class="shipping-list"></ul>
+         <li>Processing: 5–7 business days</li>
+         <li>Shipping: up to 2 weeks</li>
+         <li>Exclusive to the United States</li>
+     </ul>
+   </div>
+ </div>
+
+
+</section>
+<section class="how-to-use">
+ <div class="container">
+   <h2 class="how-to-title">3 STEPS TO USE BOLDHUE</h2>
+
+
+   <div class="steps-grid">
+
+
+     <div class="step-item">
+       <div class="step-circle">
+         <img src="img/step-1.jpg" alt="Scan your skin">
+       </div>
+       <p class="step-label"><span class="step-num">STEP 1: </span><strong>SCAN YOUR SKIN</strong></p>
+       <p class="step-desc">Use the wand to scan your skin in three areas. BoldHue will analyze your unique tone in seconds.</p>
+     </div>
+
+
+     <div class="step-item">
+       <div class="step-circle">
+         <img src="img/step-2.webp" alt="Make your match">
+       </div>
+       <p class="step-label"><span class="step-num">STEP 2: </span><strong>MAKE YOUR MATCH</strong></p>
+       <p class="step-desc">Place your jar to dispense your custom match. Remove and mix thoroughly to reveal your perfect foundation shade.</p>
+     </div>
+
+
+     <div class="step-item">
+       <div class="step-circle">
+         <img src="img/step-3.jpg" alt="Apply and go">
+       </div>
+       <p class="step-label"><span class="step-num">STEP 3: </span><strong>APPLY AND GO</strong></p>
+       <p class="step-desc">Apply your custom shade with the BeautyBlender for a professional, airbrushed finish.</p>
+     </div>
+
+
+   </div>
+ </div>
+</section>
+<script>
+ let totalInCart = 0;
+
+
+ function changeQty(delta) {
+   const el = document.getElementById('qty-display');
+   if (el) {
+     let val = parseInt(el.textContent) + delta;
+     if (val < 1) val = 1;
+     el.textContent = val;
+   }
+ }
+
+
+ function addToBag() {
+   const qtyElement = document.getElementById('qty-display');
+   const cartCountElement = document.querySelector('.cart-count');
+
+
+   if (qtyElement && cartCountElement) {
+     const quantity = parseInt(qtyElement.textContent);
+     totalInCart += quantity;
+     cartCountElement.textContent = totalInCart;
+     alert("Added " + quantity + " item(s) to your bag!");
+   }
+ }
+
+
+ function switchTab(e, tabId) {
+   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+   document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+   e.target.classList.add('active');
+   const targetTab = document.getElementById('tab-' + tabId);
+   if(targetTab) targetTab.classList.remove('hidden');
+ }
+</script>
+<!-- youtube section -->
+<section class="video-section" style="padding: 80px 0; background-color: var(--bg-main);">
+ <div class="container" style="text-align: center;">
+   <h2 class="how-to-title" style="margin-bottom: 40px; font-family: 'Aboreto', serif;">SEE IT IN ACTION</h2>
+  
+   <a href="https://www.youtube.com/watch?v=RIVGR2XDJyw" target="_blank" class="video-link-container">
+     <div class="video-cover-box">
+       <img src="img/video-cover.jpg" alt="Watch Tutorial" class="video-img">
+     </div>
+   </a>
+ </div>
+</section>
+
+
+
+
+
+
+<script>
+ // shopping car section
+ function changeQty(delta) {
+   const el = document.getElementById('qty-display');
+   let val = parseInt(el.textContent) + delta;
+   if (val < 1) val = 1;
+   el.textContent = val;
+ }
+
+
+ // tab changing
+ function switchTab(e, tabId) {
+   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+   document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+   e.target.classList.add('active');
+   document.getElementById('tab-' + tabId).classList.remove('hidden');
+ }
+</script>
+<section class="contact-bottom">
+   <div class="container contact-bottom-grid">
+     <div class="brand-column">
+       <h2>BOLDHUE</h2>
+
+
+       <div class="brand-info">
+         <p>Email: info.boldhue.com</p>
+         <p>Address: 24645 E Chenango Dr, Aurora, Colorado, US
+         </p>
+       </div>
+
+
+       <div class="brand-links">
+         <a href="#">Privacy Policy</a>
+         <a href="#">Accessibility Statement</a>
+       </div>
+
+
+       <div class="social-icons">
+         <div class="social-icons">
+
+
+               <a href="https://www.instagram.com/boldhue?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">
+               <i class="fa-brands fa-instagram"></i>
+               </a>
+
+
+               <a href="https://www.facebook.com/p/BoldHue-100065301980797/" target="_blank">
+               <i class="fa-brands fa-facebook-f"></i>
+               </a>
+
+
+               <a href="https://www.tiktok.com/@boldhue" target="_blank">
+               <i class="fa-brands fa-tiktok"></i>
+               </a>
+
+
+               <a href="https://www.linkedin.com/company/boldhue-inc" target="_blank">
+               <i class="fa-brands fa-linkedin-in"></i>
+               </a>
+
+
+           </div>
+       </div>
+     </div>
+
+
+     <div class="newsletter-column">
+       <h3>SUBSCRIBE TO OUR<br>NEWSLETTER</h3>
+
+
+       <form class="newsletter-form">
+         <div class="form-group full-width">
+           <label for="newsletter-email">Email *</label>
+           <input type="email" id="newsletter-email" name="newsletter-email">
+         </div>
+
+
+         <div class="checkbox-row">
+           <input type="checkbox" id="newsletter-check" name="newsletter-check">
+           <label for="newsletter-check">Yes, subscribe me to your newsletter. *</label>
+         </div>
+
+
+         <button type="submit" class="pill-submit newsletter-button">Submit</button>
+       </form>
+     </div>
+   </div>
+ </section>
+</body>
+</html>
+
+
+
+
